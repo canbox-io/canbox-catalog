@@ -20,6 +20,15 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Check CATALOG_GITHUB_TOKEN
+        env:
+          CATALOG_GITHUB_TOKEN: ${{ secrets.CATALOG_GITHUB_TOKEN }}
+        run: |
+          if [ -z "$CATALOG_GITHUB_TOKEN" ]; then
+            echo "::error::缺少 CATALOG_GITHUB_TOKEN secret；GITHUB_TOKEN 只对 canbox-catalog 有权限，无法写入 canbox-catalog-data。请配置对该仓库有 Contents 读写权限的 PAT。"
+            exit 1
+          fi
+
       - name: Checkout canbox-catalog-data
         uses: actions/checkout@v4
         with:
