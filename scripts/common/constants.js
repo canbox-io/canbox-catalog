@@ -27,7 +27,8 @@ const CATALOG_FILTER = {
 };
 
 // catalog 数据契约版本
-const CATALOG_SCHEMA_VERSION = 2;
+// v3：展示分片新增 platforms 字段（支持的桌面系统，空数组表示全平台）
+const CATALOG_SCHEMA_VERSION = 3;
 
 // 默认目录名（各平台实例的 catalog 展示名）
 const DEFAULT_SOURCE_NAME = 'Canbox 官方 APP 目录';

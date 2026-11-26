@@ -11,6 +11,19 @@ const { normalizeCategory } = require('./category');
 
 const PLATFORM_ADAPTERS = new Map();
 
+// 操作系统枚举（与 canbox-core / manager 的 platforms 语义一致），缺省视为全平台
+const SUPPORTED_OS = ['windows', 'darwin', 'linux'];
+
+/**
+ * 归一化 package.json 的 platforms 字段
+ * @param {object|null} pkg
+ * @returns {string[]} 仅保留受支持的系统；未声明返回空数组（消费方按全平台处理）
+ */
+function normalizePlatforms(pkg) {
+    if (!pkg || !Array.isArray(pkg.platforms)) return [];
+    return SUPPORTED_OS.filter(os => pkg.platforms.includes(os));
+}
+
 /**
  * 注册平台适配器（由平台目录在 require 时调用）
  * @param {string} platform - 'github' | 'gitee'
@@ -125,6 +138,8 @@ function toCatalogApp(app, canboxApp, pkg, repoMeta, platform) {
         homepage: repoMeta ? repoMeta.homepage : (app.repo || null),
         license: repoMeta ? repoMeta.license : null,
         type: canboxApp ? canboxApp.type : null,
+        // 支持的操作系统；空数组表示未声明（消费方按全平台处理）
+        platforms: normalizePlatforms(pkg),
         appVersion: pkg ? pkg.version : null,
         electronRange: (canboxApp && canboxApp.electron) ? canboxApp.electron.range : null,
         createdAt: repoMeta ? repoMeta.createdAt : app.createdAt,
