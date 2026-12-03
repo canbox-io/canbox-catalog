@@ -4,6 +4,13 @@
   "private": true,
   "description": "Canbox APP catalog data production and storage",
   "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/canbox-io/canbox-catalog.git"
+  },
+  "bugs": {
+    "url": "https://github.com/canbox-io/canbox-catalog/issues"
+  },
   "scripts": {
     "catalog:discover": "node scripts/github/discover.js",
     "catalog:reconcile": "node scripts/github/reconcile.js",
