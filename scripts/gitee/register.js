@@ -132,7 +132,8 @@ async function main() {
     const repoData = accessResult.repoData;
     const canonicalOwner = repoData.owner?.login || repoInput.owner;
     const canonicalRepo = repoData.name || repoInput.repo;
-    const canonicalUrl = repoData.html_url || `${ADAPTER.siteBase}/${canonicalOwner}/${canonicalRepo}`;
+    // Gitee API 的 html_url 带 .git 后缀，统一用 owner/name 构造规范地址
+    const canonicalUrl = `${ADAPTER.siteBase}/${canonicalOwner}/${canonicalRepo}`;
 
     // 2. 组装种子记录（已存在时保留首次发现信息与失败历史）
     const now = new Date().toISOString();
