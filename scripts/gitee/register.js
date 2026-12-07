@@ -30,7 +30,7 @@ const RESULT_FILE = paths.triggerFile('register-result');
  * @returns {{owner: string, repo: string, url: string}|null}
  */
 function normalizeRepoUrl(raw) {
-    const trimmed = String(raw || '').trim().replace(/\.git$/i, '').replace(/\/+$/, '');
+    const trimmed = String(raw || '').trim().replace(/\/+$/, '').replace(/\.git$/i, '');
     const match = trimmed.match(/^https:\/\/gitee\.com\/([A-Za-z0-9_.-]+)\/([A-Za-z0-9_.-]+)$/i);
     if (!match) return null;
     return {

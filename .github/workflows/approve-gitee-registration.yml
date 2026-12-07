@@ -60,7 +60,7 @@ jobs:
             }
 
             core.setOutput('allowed', 'true');
-            core.setOutput('repo_url', match[0].replace(/\.git$/i, '').replace(/\/+$/, ''));
+            core.setOutput('repo_url', match[0].replace(/\/+$/, '').replace(/\.git$/i, ''));
             core.setOutput('issue_number', String(issueNumber));
 
       - name: Dispatch register workflow
